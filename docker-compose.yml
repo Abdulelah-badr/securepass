@@ -1,0 +1,11 @@
+# Local MongoDB for development: `docker compose up -d`
+# Bound to localhost only, so it isn't reachable from your network.
+services:
+  mongo:
+    image: mongo:8
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - securepass-mongo:/data/db
+volumes:
+  securepass-mongo:
